@@ -23,9 +23,9 @@ class Rectangle:
             raise ValueError("Musi być prostokątem")
         return self.pt1 == other.pt1 and self.pt2 == other.pt2
 
-    def __ne__(self, other):
+    def __ne__(self, other):        # obsługa rect1 != rect2
         if not isinstance(other, Rectangle):
-            raise ValueError("Musi być prostokątem")       # obsługa rect1 != rect2
+            raise ValueError("Musi być prostokątem")       
         return not self == other
 
     def center(self):           # zwraca środek prostokąta
