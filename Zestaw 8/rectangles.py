@@ -43,7 +43,6 @@ class Rectangle:
             return None
         return Rectangle(max(self.pt1.x,other.pt1.x),max(self.pt1.y,other.pt1.y),min(self.pt2.x,other.pt2.x),min(self.pt2.y,other.pt2.y))
         
-
     def cover(self, other):     # prostąkąt nakrywający oba
         if not isinstance(other, Rectangle):
             raise ValueError("Musi być prostokątem")
