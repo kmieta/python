@@ -46,4 +46,8 @@ class Rectangle(RectangleOld):
     @property
     def bottomright(self):
         return Point(self.right, self.bottom)
+
+    @property
+    def center(self):
+        return Point((self.pt1.x + self.pt2.x)/2 , (self.pt1.y + self.pt2.y)/2)
     

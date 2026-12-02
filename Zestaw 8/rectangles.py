@@ -25,9 +25,6 @@ class Rectangle:
             raise ValueError("Musi być prostokątem")       
         return not self == other
 
-    def center(self):           # zwraca środek prostokąta
-        return Point((self.pt1.x + self.pt2.x)/2 , (self.pt1.y + self.pt2.y)/2)
-
     def area(self):             # pole powierzchni
         a = abs(self.pt2.y - self.pt1.y)
         b = abs(self.pt2.x - self.pt1.x)
@@ -53,7 +50,6 @@ class Rectangle:
         return Rectangle(min(self.pt1.x,other.pt1.x),min(self.pt1.y,other.pt1.y),max(self.pt2.x,other.pt2.x),max(self.pt2.y,other.pt2.y))
 
     def make4(self):            # zwraca krotkę czterech mniejszych
-        
         rectD = Rectangle(self.pt1.x , self.pt1.y,(self.pt2.x + self.pt1.x)/2, (self.pt2.y + self.pt1.y)/2)
         rectC = Rectangle((self.pt2.x + self.pt1.x)/2, self.pt1.y,self.pt2.x, (self.pt2.y + self.pt1.y)/2)
         rectA = Rectangle(self.pt1.x , (self.pt2.y + self.pt1.y)/2, (self.pt2.x + self.pt1.x)/2, self.pt2.y)
