@@ -1,3 +1,5 @@
+from node import Node
+
 class SingleList:
     """Klasa reprezentująca całą listę jednokierunkową."""
 
@@ -28,7 +30,7 @@ class SingleList:
         self.length += 1
 
     def insert_tail(self, node):   # klasy O(1)
-        if self.head:   # dajemy na koniec listy
+        if self.head:
             self.tail.next = node
             self.tail = node
         else:   # pusta lista
@@ -69,7 +71,7 @@ class SingleList:
         # Po zakończeniu operacji lista other ma być pusta.
         if not isinstance(other, SingleList):
             raise ValueError("Other musi byc listą jednokierunkową")
-        if other.is_empty():
+        if self is other or other.is_empty():
             return self
         elif self.is_empty():
             self.head = other.head
