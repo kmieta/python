@@ -34,7 +34,6 @@ class TestSingleList:
         assert list(list1234) == [11, 22, 33, 44]
         assert list(list1234) == [11, 22, 33, 44]
 
-
     def test_is_empty(self, list123):
         emptyList = SingleList()
         assert emptyList.is_empty() == True
@@ -50,7 +49,6 @@ class TestSingleList:
         assert list123.head == Node(4) 
 
     def test_insert_tail(self , list123):
- 
         list123.insert_tail(Node(4))
         list123.insert_tail(Node(13))
         assert (list123.tail == Node(4)) == False 
