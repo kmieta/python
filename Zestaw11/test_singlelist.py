@@ -14,14 +14,6 @@ class TestSingleList:
         return list1234
     
     @pytest.fixture
-    def list123(self):
-        notEmptyList = SingleList()
-        notEmptyList.insert_tail(Node(1))
-        notEmptyList.insert_tail(Node(2))
-        notEmptyList.insert_tail(Node(3))
-        return notEmptyList
-
-    @pytest.fixture
     def list5678(self):
         list5678 = SingleList()
         list5678.insert_tail(Node(55))
@@ -29,6 +21,14 @@ class TestSingleList:
         list5678.insert_tail(Node(77))
         list5678.insert_tail(Node(88))
         return list5678
+
+    @pytest.fixture
+    def list123(self):
+        notEmptyList = SingleList()
+        notEmptyList.insert_tail(Node(1))
+        notEmptyList.insert_tail(Node(2))
+        notEmptyList.insert_tail(Node(3))
+        return notEmptyList
 
     def test_iter(self, list1234):
         assert list(list1234) == [11, 22, 33, 44]
