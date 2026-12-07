@@ -5,6 +5,11 @@ from singlelist import SingleList
 class TestSingleList:
 
     @pytest.fixture
+    def emptyList(self):
+        emptyList = SingleList()
+        return emptyList
+    
+    @pytest.fixture
     def list1234(self):
         list1234 = SingleList()
         list1234.insert_tail(Node(11))
@@ -34,13 +39,11 @@ class TestSingleList:
         assert list(list1234) == [11, 22, 33, 44]
         assert list(list1234) == [11, 22, 33, 44]
 
-    def test_is_empty(self, list123):
-        emptyList = SingleList()
+    def test_is_empty(self, emptyList, list123):
         assert emptyList.is_empty() == True
         assert list123.is_empty() == False
 
-    def test_count(self, list123):
-        emptyList = SingleList()
+    def test_count(self, emptyList, list123):
         assert emptyList.count() == 0
         assert list123.count() == 3
 
@@ -54,25 +57,22 @@ class TestSingleList:
         assert (list123.tail == Node(4)) == False 
         assert list123.tail == Node(13)
 
-    def test_remove_head(self, list123):
-        emptyList = SingleList()
+    def test_remove_head(self, emptyList, list123):
         pytest.raises(ValueError, lambda: emptyList.remove_head())
         removedHead = list123.remove_head()
         assert removedHead == Node(1)
         assert list123.head == Node(2)
 
-    def test_remove_tail(self, list123):
-        emptyList = SingleList()
+    def test_remove_tail(self, emptyList, list123):
         pytest.raises(ValueError, lambda: emptyList.remove_tail())
         removedTail = list123.remove_tail()
         assert removedTail == Node(3)
         assert list123.tail == Node(2)
 
-    def test_join(self, list1234, list5678):
+    def test_join(self, emptyList, list1234, list5678):
         falseList = 3
         pytest.raises(ValueError, lambda: list1234.join(falseList))
 
-        emptyList = SingleList()
         assert list1234.join(emptyList) == list1234
         emptyList.join(list1234)
         assert emptyList.head == Node(11)
