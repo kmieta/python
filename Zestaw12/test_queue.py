@@ -29,7 +29,7 @@ class TestRandomQueue:
     def test_init(self, testQueue):
         pytest.raises(ValueError, lambda: RandomQueue(-5))
         assert testQueue.n == 11
-        assert testQueue.items == [3, 7, 13, 9, 28] + 6 *[None]
+        assert testQueue.items == [3, 7, 13, 9, 28] + 6 * [None]
 
     def test_insert(self, fullQueue, testQueue):
         pytest.raises(OverflowError, lambda: fullQueue.insert(1))
