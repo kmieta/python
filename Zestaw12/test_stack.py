@@ -43,7 +43,7 @@ class TestStack:
         assert testStack.is_full() == False
 
     def test_push(self, fullStack, testStack):
-        pytest.raises(IndexError, lambda: fullStack.push(7))
+        pytest.raises(OverflowError, lambda: fullStack.push(7))
         testStack.push(5)
         assert testStack.n == 5
         assert testStack.items[4] == 5

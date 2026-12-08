@@ -15,7 +15,7 @@ class Stack:
 
     def push(self, data):
         if self.is_full():
-            raise IndexError("Stos jest pełny")
+            raise OverflowError("Stos jest pełny")
         self.items[self.n] = data
         self.n += 1
 
