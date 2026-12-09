@@ -15,7 +15,7 @@ class Matrix(object):
 
 
     def __repr__(self):
-        return f"Matrix(cols={self.rows}, cols={self.cols}, {self.data})"
+        return f"Matrix(rows={self.rows}, cols={self.cols}, {self.data})"
 
     
     def __getitem__(self, pair):   # odczyt m[i, j]
