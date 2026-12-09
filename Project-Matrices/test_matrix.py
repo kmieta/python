@@ -77,7 +77,6 @@ class TestMatrix:
         with pytest.raises(IndexError): matrix2x3[1, 4] = 14
         with pytest.raises(IndexError): matrix2x3[1, -5] = 14
 
-        
         assert matrix2x3[0, 0] == 1
         assert matrix2x3[1, 2] == 6
 
@@ -111,7 +110,7 @@ class TestMatrix:
         copy4x2.data = matrix4x2.data.copy()
         assert not matrix4x2 != copy4x2
 
-        dim4x2 = Matrix(4 , 2)
+        dim4x2 = Matrix(4, 2)
         assert matrix4x2 != dim4x2
 
         reshaped4x2 = matrix4x2.reshape(2, 4)
