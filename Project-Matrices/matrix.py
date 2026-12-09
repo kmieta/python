@@ -2,7 +2,7 @@ class Matrix(object):
 
     def __init__(self, rows=1, cols=1):
         if not isinstance(rows, int) or not isinstance(cols, int):
-            raise TypeError("Wymiary maja byc wartosciami calkowitymi")
+            raise TypeError("Wymiary musza byc wartosciami calkowitymi")
         if rows <= 0 or cols <= 0:
             raise ValueError("Wymiary muszą być dodatnie")
         self.rows = rows
@@ -103,7 +103,7 @@ class Matrix(object):
 
     def reshape(self, rows, cols):
         if not isinstance(rows, int) or not isinstance(cols, int):
-            raise TypeError("Wymiary maja byc wartosciami calkowitymi")
+            raise TypeError("Wymiary musza byc wartosciami calkowitymi")
         if rows <= 0 or cols <= 0 or self.cols * self.rows != rows * cols:
             raise ValueError("Niewłasciwy wymiar macierzy")
 
