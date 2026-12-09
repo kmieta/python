@@ -2,7 +2,7 @@ class Matrix(object):
 
     def __init__(self, rows=1, cols=1):
         if rows <= 0 or cols <= 0:
-            raise ValueError("Wymiary nie mogą byc nieujemnie")
+            raise ValueError("Wymiary muszą być dodatnie")
         self.rows = rows
         self.cols = cols
         self.data = [0] * rows * cols
@@ -54,17 +54,16 @@ class Matrix(object):
     def __mul__(self, other): 
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
-
-        if self.cols != other.rows or self.rows != other.cols:
+        if self.cols != other.rows:
             raise ValueError("Niewlasciwa ilosc kolumn i rzedow macierzy")
 
-        multiplicatedMatrix = Matrix(self.rows, self.cols)
-        for i in range(self.cols):
-            for j in range(other.rows):
+        multiplicatedMatrix = Matrix(self.rows, other.cols)  
+        for i in range(self.rows):
+            for j in range(other.cols):
                 mul = 0
                 for k in range(self.cols):
-                    mul += self[i,k] * other[k,j]
-                multiplicatedMatrix[i,j] = mul
+                    mul += self[i, k] * other[k, j]
+                multiplicatedMatrix[i, j] = mul
         return multiplicatedMatrix
 
     def scalar(self, num):
@@ -76,7 +75,7 @@ class Matrix(object):
         transMatrix = Matrix(self.cols, self.rows)
         for i in range(self.cols):
             for j in range(self.rows):
-                transMatrix[i,j] == self[j,i]
+                transMatrix[i, j] = self[j, i]
         return transMatrix
 
     def reshape(self, rows, cols):
@@ -107,7 +106,7 @@ class Matrix(object):
         else:
             detVal = 0
             for j in range(self.cols):
-                detVal += (-1)**j * self[0,j] * self.minor(0,j).det()
+                detVal += (-1)**j * self[0,j] * self.minor(0, j).det()
             return detVal
 
     def minor(self, skippedRow, skippedCol):
