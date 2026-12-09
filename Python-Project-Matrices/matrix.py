@@ -34,10 +34,24 @@ class Matrix(object):
     def __add__(self, other): 
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
+        if self.cols != other.cols or self.rows != other.rows:
+            raise ValueError("Macierze musza miec ta sama liczbe kolumn i rzedow")
+        
+        addedMatrices = Matrix(self.rows, self.cols)
+        addedMatrices.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
+        return addedMatrices
+        
 
     def __sub__(self, other): 
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
+        if self.cols != other.cols or self.rows != other.rows:
+            raise ValueError("Macierze musza miec ta sama liczbe kolumn i rzedow")
+        
+        substractedMatrices = Matrix(self.rows, self.cols)
+        substractedMatrices.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
+        return substractedMatrices
+        
 
     def __mul__(self, other): 
         if not isinstance(other, Matrix):
