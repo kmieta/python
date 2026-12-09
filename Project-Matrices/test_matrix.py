@@ -75,9 +75,9 @@ class TestMatrix:
 
 
     def test_getitem_setitem(self, matrix2x3):
-        pytest.raises(IndexError, lambda: matrix2x3[2,3])
-        pytest.raises(IndexError, lambda: matrix2x3[1,4])
-        pytest.raises(IndexError, lambda: matrix2x3[1,-5])
+        pytest.raises(IndexError, lambda: matrix2x3[2, 3])
+        pytest.raises(IndexError, lambda: matrix2x3[1, 4])
+        pytest.raises(IndexError, lambda: matrix2x3[1, -5])
         with pytest.raises(IndexError): matrix2x3[1, 4] = 14
         with pytest.raises(IndexError): matrix2x3[1, -5] = 14
 
@@ -168,9 +168,9 @@ class TestMatrix:
 
 
     def test_trans(self, matrix2x3):
-        cmpMatrix = Matrix(3, 2)
-        cmpMatrix.data = [1, 4, 2, 5, 3, 6]
-        assert cmpMatrix.trans() == matrix2x3
+        tpMatrix = Matrix(3, 2)
+        tpMatrix.data = [1, 4, 2, 5, 3, 6]
+        assert tpMatrix.trans() == matrix2x3
 
 
     def test_reshape(self, matrix3x4):
@@ -179,7 +179,7 @@ class TestMatrix:
         pytest.raises(ValueError, lambda: matrix3x4.reshape(0, 12))
         pytest.raises(ValueError, lambda: matrix3x4.reshape(-3, -4))
 
-        matrix2x6 = matrix3x4.reshape(2,6)
+        matrix2x6 = matrix3x4.reshape(2, 6)
         assert matrix2x6.rows == 2 and matrix2x6.cols == 6
 
         assert matrix2x6.reshape(3, 4) == matrix3x4

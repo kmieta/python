@@ -50,9 +50,9 @@ class Matrix(object):
         if self.cols != other.cols or self.rows != other.rows:
             raise ValueError("Macierze musza miec ta sama liczbe kolumn i rzedow")
         
-        addedMatrices = Matrix(self.rows, self.cols)
-        addedMatrices.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
-        return addedMatrices
+        addMatrix = Matrix(self.rows, self.cols)
+        addMatrix.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
+        return addMatrix
 
         
     def __sub__(self, other): 
@@ -61,9 +61,9 @@ class Matrix(object):
         if self.cols != other.cols or self.rows != other.rows:
             raise ValueError("Macierze musza miec ta sama liczbe kolumn i rzedow")
         
-        substractedMatrices = Matrix(self.rows, self.cols)
-        substractedMatrices.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
-        return substractedMatrices
+        subMatrix = Matrix(self.rows, self.cols)
+        subMatrix.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
+        return subMatrix
 
         
     def __mul__(self, other): 
@@ -75,14 +75,14 @@ class Matrix(object):
         if isinstance(other, Matrix):
             if self.cols != other.rows:
                 raise ValueError("Niewlasciwa ilosc kolumn i rzedow macierzy")
-            multiplicatedMatrix = Matrix(self.rows, other.cols)  
+            mulMatrix = Matrix(self.rows, other.cols)  
             for i in range(self.rows):
                 for j in range(other.cols):
-                    mul = 0
+                    mulVal = 0
                     for k in range(self.cols):
-                        mul += self[i, k] * other[k, j]
-                    multiplicatedMatrix[i, j] = mul
-            return multiplicatedMatrix
+                        mulVal += self[i, k] * other[k, j]
+                    mulMatrix[i, j] = mulVal
+            return mulMatrix
 
         raise TypeError("Obiekt musi byc macierza lub liczba")
 
@@ -116,10 +116,10 @@ class Matrix(object):
         if self.cols != self.rows:
             raise ValueError("Macierz musi byc kwadratowa")
         
-        traceVal = 0
+        trVal = 0
         for i in range(self.cols):
-            traceVal += self[i,i]
-        return traceVal
+            trVal += self[i, i]
+        return trVal
 
 
     def det(self): 
@@ -133,21 +133,21 @@ class Matrix(object):
         else:
             detVal = 0
             for j in range(self.cols):
-                detVal += (-1)**j * self[0,j] * self.minor(0, j).det()
+                detVal += (-1)**j * self[0, j] * self.minor(0, j).det()
             return detVal
 
 
     def minor(self, skippedRow, skippedCol):
         minorMatrix = Matrix(self.rows - 1, self.cols - 1)
-        mRow = 0
+        minorRow = 0
         for i in range(self.rows):
             if i == skippedRow:
                 continue
-            mCol = 0
+            minorCol = 0
             for j in range(self.cols):
                 if j == skippedCol:
                     continue
-                minorMatrix[mRow, mCol] = self[i, j]
-                mCol += 1
-            mRow += 1
+                minorMatrix[minorRow, minorCol] = self[i, j]
+                minorCol += 1
+            minorRow += 1
         return minorMatrix
