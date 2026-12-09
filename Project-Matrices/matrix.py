@@ -1,6 +1,8 @@
 class Matrix(object):
 
     def __init__(self, rows=1, cols=1):
+        if not isinstance(rows, int) or not isinstance(cols, int):
+            raise TypeError("Wymiary maja byc wartosciami calkowitymi")
         if rows <= 0 or cols <= 0:
             raise ValueError("Wymiary muszą być dodatnie")
         self.rows = rows
@@ -18,11 +20,15 @@ class Matrix(object):
     
     def __getitem__(self, pair):   # odczyt m[i, j]
         i, j = pair
+        if i < 0 or j < 0 or i >= self.rows or j >= self.cols:
+            raise IndexError("Indeks poza zakresem")
         return self.data[i * self.cols + j]
 
     
     def __setitem__(self, pair, value):   # m[i, j] = value
         i, j = pair
+        if i < 0 or j < 0 or i >= self.rows or j >= self.cols:
+            raise IndexError("Indeks poza zakresem")
         self.data[i * self.cols + j] = value
 
 
@@ -96,6 +102,8 @@ class Matrix(object):
 
 
     def reshape(self, rows, cols):
+        if not isinstance(rows, int) or not isinstance(cols, int):
+            raise TypeError("Wymiary maja byc wartosciami calkowitymi")
         if rows <= 0 or cols <= 0 or self.cols * self.rows != rows * cols:
             raise ValueError("Niewłasciwy wymiar macierzy")
 
@@ -104,7 +112,7 @@ class Matrix(object):
         return reshapedMatrix
 
 
-    def trace(self): 
+    def tr(self): 
         if self.cols != self.rows:
             raise ValueError("Macierz musi byc kwadratowa")
         

@@ -56,7 +56,9 @@ class TestMatrix:
         return tMatrix
 
 
-    def test_init(self, emptyMatrix): 
+    def test_init(self, emptyMatrix):
+        pytest.raises(TypeError, lambda: Matrix(0.5, 4))
+        pytest.raises(TypeError, lambda: Matrix(3, 1.75))
         pytest.raises(ValueError, lambda: Matrix(-1, 2))
         pytest.raises(ValueError, lambda: Matrix(2, 0))
 
@@ -69,6 +71,13 @@ class TestMatrix:
 
 
     def test_getitem_setitem(self, matrix2x3):
+        pytest.raises(IndexError, lambda: matrix2x3[2,3])
+        pytest.raises(IndexError, lambda: matrix2x3[1,4])
+        pytest.raises(IndexError, lambda: matrix2x3[1,-5])
+        with pytest.raises(IndexError): matrix2x3[1, 4] = 14
+        with pytest.raises(IndexError): matrix2x3[1, -5] = 14
+
+        
         assert matrix2x3[0, 0] == 1
         assert matrix2x3[1, 2] == 6
 
@@ -161,7 +170,8 @@ class TestMatrix:
         assert cmpMatrix.trans() == matrix2x3
 
 
-    def test_reshape(self, matrix3x4): 
+    def test_reshape(self, matrix3x4):
+        pytest.raises(TypeError, lambda: matrix3x4.reshape(0.5, 24))
         pytest.raises(ValueError, lambda: matrix3x4.reshape(2, 5))
         pytest.raises(ValueError, lambda: matrix3x4.reshape(0, 12))
         pytest.raises(ValueError, lambda: matrix3x4.reshape(-3, -4))
@@ -175,15 +185,15 @@ class TestMatrix:
         assert matrix2x6.data == matrix3x4.data
 
 
-    def test_trace(self, matrix3x4, matrix3x3, matrix4x4): 
-        pytest.raises(ValueError, lambda: matrix3x4.trace())
+    def test_tr(self, matrix3x4, matrix3x3, matrix4x4): 
+        pytest.raises(ValueError, lambda: matrix3x4.tr())
 
-        assert matrix3x3.trace() == 9
-        assert matrix4x4.trace() == 34
+        assert matrix3x3.tr() == 9
+        assert matrix4x4.tr() == 34
 
-        assert matrix3x3.trans().trace() == matrix3x3.trace()
-        assert (2 * matrix3x3).trace() == 2 * matrix3x3.trace() 
-        assert (matrix3x4 * matrix3x4.trans()).trace() == (matrix3x4.trans() * matrix3x4).trace()
+        assert matrix3x3.trans().tr() == matrix3x3.tr()
+        assert (2 * matrix3x3).tr() == 2 * matrix3x3.tr() 
+        assert (matrix3x4 * matrix3x4.trans()).tr() == (matrix3x4.trans() * matrix3x4).tr()
 
 
     def test_det(self, matrix3x4, matrix3x3, matrix4x4, matrix5x5): 
