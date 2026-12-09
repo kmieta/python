@@ -57,15 +57,37 @@ class Matrix(object):
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
 
-    def trans(self): pass
+    def scalar(self, num):
+        scalarMatrix = Matrix(self.rows,self.cols)
+        scalarMatrix.data = [num * self.data[i] for i in range(len(self.data))]
+        return 
+
+    def trans(self): 
+        transMatrix = Matrix(self.cols, self.rows)
+
+        for i in range(self.cols):
+            for j in range(self.rows):
+                transMatrix[i,j] == self[j,i]
+        return transMatrix
 
     def reshape(self, rows, cols):
         if rows <= 0 or cols <= 0 or self.cols * self.rows != rows * cols:
             raise ValueError("Niewłasciwy wymiar macierzy")
 
+        reshapedMatrix = Matrix(rows, cols)
+        reshapedMatrix.data = [self.data[i] for i in range(len(self.data))]
+        return reshapedMatrix
+
+
     def trace(self): 
         if self.cols != self.rows:
             raise ValueError("Macierz musi byc kwadratowa")
+        
+        traceVal = 0
+        for i in range(self.cols):
+            traceVal += self[i,i]
+        return traceVal
+
 
     def det(self): 
         if self.cols != self.rows:
