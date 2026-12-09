@@ -7,29 +7,36 @@ class Matrix(object):
         self.cols = cols
         self.data = [0] * rows * cols
 
+
     def __str__(self):
         return str(self.data)
+
+
+    def __repr__(self):
+        return f"Matrix({self.rows}, {self.cols}, {self.data})"
+
     
     def __getitem__(self, pair):   # odczyt m[i, j]
         i, j = pair
         return self.data[i * self.cols + j]
+
     
     def __setitem__(self, pair, value):   # m[i, j] = value
         i, j = pair
         self.data[i * self.cols + j] = value
 
+
     def __eq__(self, other): 
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
-        if self.rows == other.rows and self.cols == other.cols and self.data == other.data:
-            return True
-        else: 
-            return False
+        return self.rows == other.rows and self.cols == other.cols and self.data == other.data
+
 
     def __ne__(self, other): 
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
         return not self == other
+
 
     def __add__(self, other): 
         if not isinstance(other, Matrix):
@@ -40,6 +47,7 @@ class Matrix(object):
         addedMatrices = Matrix(self.rows, self.cols)
         addedMatrices.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
         return addedMatrices
+
         
     def __sub__(self, other): 
         if not isinstance(other, Matrix):
@@ -50,26 +58,34 @@ class Matrix(object):
         substractedMatrices = Matrix(self.rows, self.cols)
         substractedMatrices.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
         return substractedMatrices
+
         
     def __mul__(self, other): 
-        if not isinstance(other, Matrix):
-            raise TypeError("Obiekt musi byc macierza")
-        if self.cols != other.rows:
-            raise ValueError("Niewlasciwa ilosc kolumn i rzedow macierzy")
+        if isinstance(other, (int, float)):
+            scalarMatrix = Matrix(self.rows,self.cols)
+            scalarMatrix.data = [other * self.data[i] for i in range(len(self.data))]
+            return scalarMatrix
 
-        multiplicatedMatrix = Matrix(self.rows, other.cols)  
-        for i in range(self.rows):
-            for j in range(other.cols):
-                mul = 0
-                for k in range(self.cols):
-                    mul += self[i, k] * other[k, j]
-                multiplicatedMatrix[i, j] = mul
-        return multiplicatedMatrix
+        if isinstance(other, Matrix):
+            if self.cols != other.rows:
+                raise ValueError("Niewlasciwa ilosc kolumn i rzedow macierzy")
+            multiplicatedMatrix = Matrix(self.rows, other.cols)  
+            for i in range(self.rows):
+                for j in range(other.cols):
+                    mul = 0
+                    for k in range(self.cols):
+                        mul += self[i, k] * other[k, j]
+                    multiplicatedMatrix[i, j] = mul
+            return multiplicatedMatrix
 
-    def scalar(self, num):
-        scalarMatrix = Matrix(self.rows,self.cols)
-        scalarMatrix.data = [num * self.data[i] for i in range(len(self.data))]
-        return scalarMatrix
+        raise TypeError("Obiekt musi byc macierza lub liczba")
+
+
+    def __rmul__(self, other):
+        if isinstance(other, (int, float)):
+            return self * other
+        raise TypeError("Obiekt musi byc macierza lub liczba")
+
 
     def trans(self): 
         transMatrix = Matrix(self.cols, self.rows)
@@ -77,6 +93,7 @@ class Matrix(object):
             for j in range(self.rows):
                 transMatrix[i, j] = self[j, i]
         return transMatrix
+
 
     def reshape(self, rows, cols):
         if rows <= 0 or cols <= 0 or self.cols * self.rows != rows * cols:
@@ -86,6 +103,7 @@ class Matrix(object):
         reshapedMatrix.data = [self.data[i] for i in range(len(self.data))]
         return reshapedMatrix
 
+
     def trace(self): 
         if self.cols != self.rows:
             raise ValueError("Macierz musi byc kwadratowa")
@@ -94,6 +112,7 @@ class Matrix(object):
         for i in range(self.cols):
             traceVal += self[i,i]
         return traceVal
+
 
     def det(self): 
         if self.cols != self.rows:
@@ -108,6 +127,7 @@ class Matrix(object):
             for j in range(self.cols):
                 detVal += (-1)**j * self[0,j] * self.minor(0, j).det()
             return detVal
+
 
     def minor(self, skippedRow, skippedCol):
         minorMatrix = Matrix(self.rows - 1, self.cols - 1)
