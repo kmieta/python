@@ -49,14 +49,14 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_init**: Testuje głównie ograniczenia związane z inicjaliacją macierzy: wiesze/kolumny macierzy będące dodatnimi liczbami całkowitymi.
 - **test_str**: Testuje poprawne wypisywanie macierzy w formie listy jednowymiarowej.
 - **test_repr**: Testuje poprawne wypisywanie macierzy w formacie służącym do obsługi błędów.
-- **test_getitem_setitem**: Testuje poprawność ograniczeń związanych z liczbą oraz typem indeksów/przypisywanej wartości. Testuje poprawne przypisywanie wartości do indeksu oraz zwracanie poprawnej wartości dla danego indeksu.
+- **test_getitem_setitem**: Testuje poprawność ograniczeń związanych z liczbą oraz typem indeksów/przypisywanej wartości (krotka dwuelementowa składająca się z liczb całkowitych z zakresu wierszy/kolumn). Testuje poprawne przypisywanie wartości do indeksu oraz zwracanie poprawnej wartości dla danego indeksu.
 - **test_eq**: Testuje poprawność obiektu ze względu na typ. Testuje równoważność macierzy ze względu na liczbę wierszów/kolumn oraz ze względu na elementy znajdujące się w macierzy.
 - **test_ne**: Testy odwrotne do **test_eq**.
 - **test_add**: Testuje poprawność ograniczeń związanych z sumowaniem macierzy (równość wierszy/kolumn dodawanych macierzy) jak i poprawność operacji sumy przy spełnionych warunkach.
 - **test_sub**: Testuje poprawność ograniczeń związanych z odejmowaniem macierzy (równość wierszy/kolumn odejmowanych macierzy) jak i poprawność operacji różnicy przy spełnionych warunkach.
 - **test_mul**: Testuje poprawność ograniczeń związanych z mnożeniem macierzy przez skalar i inną macierz (skalar jest liczbą, macierz jest klasy Matrix oraz ma tą samą ilość rzędów co macierz mnożąca kolumn) jak i poprawność operacji mnożenia przy spełnionych warunkach.
 - **test_trans**: Testuje poprawnośc operacji transpozycji.
-- **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy uje poprawność ograniczeń związanych z sumowaniem macierzy (wymiary zachowujące ilość elementów w macierzy będące dodatnimi liczbami całkowitymi) jak i poprawność operacji przy spełnionych warunkach.
+- **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy (wymiary zachowujące ilość elementów w macierzy będące dodatnimi liczbami całkowitymi) jak i poprawność operacji przy spełnionych warunkach.
 - **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
 
     - $\text{tr} (A^T) = \text{tr} (A)$
