@@ -40,4 +40,5 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 | :--- | :--- | :--- |
 | **emptyMatrix** | Zwraca macierz $1 \times 1$ | $\text{emptyMatrix} = [0]$ |
 | **matrix3x3** | Zwraca macierz $3 \times 3$ | $``\text{matrix3x3} = \begin{bmatrix} 2 & 3 & 4 \\ 5 & 6 & 7 \\ 8 & 9 & 1 \end{bmatrix}``$ |
-| **matrix4x4** | Zwraca macierz $4 \times 4$ | $``\text{matrix4x4} = \begin{bmatrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 $ 12 \\ 13 & 14 & 15 & 16 \end{bmatrix}``$ |
+| **matrix4x4** | Zwraca macierz $4 \times 4$ | $``\text{matrix4x4} = \begin{bmatrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10  11 & 12 \\ 13 & 14 & 15 & 16 \end{bmatrix}``$ |
+| **matrix5x5** | Zwraca macierz $5 \times 5$ | $``\text{matrix5x5} = \begin{bmatrix} 1 & 2 & 0 & 1 & 3 \\ 0 & 3 & 1 & 2 & 1 \\ 2 & 1 & 4 & 0 & 2 \\ 1 & 0 & 2 & 3 & 1 \\ 3 & 1 & 0 & 2 & 2 \end{bmatrix}``$ |
