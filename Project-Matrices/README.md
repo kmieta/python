@@ -23,3 +23,5 @@ Klasa Matrix implementuje macierze gęste.
 - **\_\_add__**: Suma macierzy $A + B = [a_{ij} + b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę column i rzędów. 
 - **\_\_sub__**: Różnica macierzy $A - B = [a_{ij} - b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę column i rzędów. 
 - **\_\_mul__**: Mnożenie macierzy przez skalar będący liczbą oraz przez inny obiekt klasy Matrix. Dla mnożenia przez skalar zachodzi $cA = [ca_{ij}]$ **dla wszystkich elementów macierzy**. Dla mnożenia macierzy przez macierz zachodzi: $c_{ij} = a_{i1}b_{1j} +a_{i2}b_{2j} + ... + a_{in}b_{nj}$ **dla dowolnych i,j**.
+- **\_\_rmul__**: Przypadek jeśli mnożenie macierzy przez skalar jest prawostronne - $Ac$.
+- **trans**: Transpozycja macierzy. Operacja $A^T = [a_{ji}]$ **dla wszystkich i,j**.
