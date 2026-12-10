@@ -27,5 +27,5 @@ Klasa Matrix implementuje macierze gęste.
 - **trans**: Transpozycja macierzy. Operacja $A^T = [a_{ji}]$ **dla wszystkich i,j**.
 - **reshape**: Zmiana wymiarów macierzy. Ilość elementów w zmienionej wymiarowo macierzy musi być zgodna z oryginalną. Metoda przyjmuje dodatnie rzędy/kolumny macierzy zależnie od zmienionych wymiarów. 
 - **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $\text{tr}(A) = \sum_{i=0}^{n-1}a_{ii} = a_{00} + a_{11} + \dots + a_{n-1n-1}$ gdzie **$n = self.rows$**.
-- **det**: Wyznacznik macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacje podzielone są na trzy przypadki: 
-    - Macierz **$1 \times 1$**: $det A = a_{00}$ 
+- **det**: Wyznacznik macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja podzielone są na trzy przypadki: 
+    - Macierz **$1 \times 1$**: det A $= a_{00}$ 
