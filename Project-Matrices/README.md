@@ -20,4 +20,4 @@ Klasa Matrix implementuje macierze gęste.
 - **\_\_setitem__**: Metoda służąca do przypisania wartości danemu indeksowi macierzy. Indeksy przyjmowane są tak samo jak w **\_\_getitem__**. Wartość przypisywana jest liczbą.
 - **\_\_eq__**: Porównanie macierzy z inną macierzą. Obiekt porównywany musi być klasy Matrix. Sprawdzana jest równość ilości rzędów i kolumn obu macierzy jak i ich zawartość.
 - **\_\_ne__**: Przeciwieństwo metody **\_\_eq__**, sprawdzanie nierówności macierzy. Ograniczenia te same co w **\_\_eq__**.
-- **\_\_add__**: Suma macierzy A + B. Obie macierze klasy Matrix, oraz muszą mieć tą samą liczbę column i rzędów. 
+- **\_\_add__**: Suma macierzy $A + B = a_{ij} + b_{ij}$ dla wszystkich elementów macierzy. Obie macierze klasy Matrix, oraz muszą mieć tą samą liczbę column i rzędów. 
