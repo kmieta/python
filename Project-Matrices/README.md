@@ -58,8 +58,12 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy jak i poprawność operacji przy spełnionych warunkach.
 - **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
 
-    - $\text{tr}(A^T) = \text{tr}(A)$
-    - $\text{tr}(rA) = r\text{tr}(A)$
-    - $\text{tr}(AB) = \text{tr}(BA)$
+    - $\text{tr} (A^T) = \text{tr} (A)$
+    - $\text{tr} (rA) = r\text{tr} (A)$
+    - $\text{tr} (AB) = \text{tr} (BA)$
 
-- **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy jak i poprawność operacji przy spełnionych warunkach.
+- **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności wyznacznika macierzy:
+
+    - $\det(A^T) = \det(A)$
+    - $\det(k \dot A) = k^n \dot \det(A)$
+    - $\det(A \dot B) = \det(A) \dot \det(B)$
