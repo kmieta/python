@@ -37,7 +37,7 @@ Klasa Matrix implementuje macierze gęste.
 Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 ## Opis macierzy testowych
 | Metoda | Opis | Przykład |
-| :---: | :--- | :--- |
+| :---: | :---: | :---: |
 | **emptyMatrix** | Zwraca macierz $1 \times 1$ | $\text{emptyMatrix} = [0]$ |
 | **matrix3x3** | Zwraca macierz $3 \times 3$ | $``\text{matrix3x3} = \begin{bmatrix} 2 & 3 & 4 \\ 5 & 6 & 7 \\ 8 & 9 & 1 \end{bmatrix}``$ |
 | **matrix4x4** | Zwraca macierz $4 \times 4$ | $``\text{matrix4x4} = \begin{bmatrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \\ 13 & 14 & 15 & 16 \end{bmatrix}``$ |
@@ -45,4 +45,21 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 | **matrix2x3** | Zwraca macierz $2 \times 3$ | $``\text{matrix2x3} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}``$ |
 | **matrix3x4** | Zwraca macierz $3 \times 4$ | $``\text{matrix3x4} = \begin{bmatrix} 2 & 3 & 4 & 5 \\ 6 & 7 & 8 & 9 \\ 1 & 9 & 8 & 7 \end{bmatrix}``$ |
 | **matrix4x2** | Zwraca macierz $4 \times 2$ | $``\text{matrix4x2} = \begin{bmatrix} 2 & 2 \\ 2 & 2 \\ 2 & 2 \\ 2 & 2 \end{bmatrix}``$ |
-## 
+## Opis metod testowych
+- **test_init**: Testuje głównie ograniczenia związane z inicjaliacją macierzy: wiesze/kolumny macierzy będące dodatnimi liczbami całkowitymi.
+- **test_str**: Testuje poprawne wypisywanie macierzy w formie listy jednowymiarowej.
+- **test_repr**: Testuje poprawne wypisywanie macierzy w formacie służącym do obsługi błędów.
+- **test_getitem_setitem**: Testuje poprawność ograniczeń związanych z liczbą oraz typem indeksów/przypisywanej wartości. Testuje poprawne przypisywanie wartości do indeksu oraz zwracanie poprawnej wartości dla danego indeksu.
+- **test_eq**: Testuje poprawność obiektu ze względu na typ. Testuje równoważność macierzy ze względu na liczbę wierszów/kolumn oraz ze względu na elementy znajdujące się w macierzy.
+- **test_ne**: Testy odwrotne do **test_eq**.
+- **test_add**: Testuje poprawność ograniczeń związanych z sumowaniem macierzy. Testuje poprawność operacji sumy przy spełnionych warunkach.
+- **test_sub**: Testuje poprawność ograniczeń związanych z odejmowaniem macierzy. Testuje poprawność operacji różnicy przy spełnionych warunkach.
+- **test_trans**: Testuje poprawnośc operacji transpozycji.
+- **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy jak i poprawność operacji przy spełnionych warunkach.
+- **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
+
+    - $\text{tr}(A^T) = \text{tr}(A)$
+    - $\text{tr}(rA) = r\text{tr}(A)$
+    - $\text{tr}(AB) = \text{tr}(BA)$
+
+- **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy jak i poprawność operacji przy spełnionych warunkach.
