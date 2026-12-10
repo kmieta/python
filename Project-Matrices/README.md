@@ -8,8 +8,8 @@ Katalog zawiera następujące programy:
 
 # class Matrix(object):
 ## Opis klasy
-Klasa Matrix implementuje macierze gęste 
+Klasa Matrix implementuje macierze gęste.
 ## Atrybuty
-**rows** = liczba rzędów macierzy będąca dodatnią liczbą całkowitą 
-**cols** = liczba kolumn macierzy będąca dodatnią liczbą całkowitą 
-**data** = inicjalizacja macierzy zerami w postaci listy jednowymiarowej
+- **rows** = liczba rzędów macierzy będąca dodatnią liczbą całkowitą 
+- **cols** = liczba kolumn macierzy będąca dodatnią liczbą całkowitą 
+- **data** = inicjalizacja macierzy zerami w postaci listy jednowymiarowej
