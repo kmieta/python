@@ -33,8 +33,8 @@ class Matrix(object):
         if not isinstance(pair, tuple) or len(pair) != 2:
             raise IndexError("Nieprawidlowa liczba indeksow")
         i, j = pair
-        if not isinstance(i, int) or not isinstance(j, int):
-            raise TypeError("Indeksy musza byc liczbami calkowitymi")
+        if not isinstance(i, int) or not isinstance(j, int) or not isinstance(value, (int, float)):
+            raise TypeError("Indeksy musza byc liczbami calkowitymi, wartosc musi byc liczba")
         if i < 0 or j < 0 or i >= self.rows or j >= self.cols:
             raise IndexError("Indeks poza zakresem")
         self.data[i * self.cols + j] = value
