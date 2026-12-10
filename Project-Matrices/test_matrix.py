@@ -155,10 +155,10 @@ class TestMatrix:
         pytest.raises(TypeError, lambda: matrix4x2 * 'a')
         pytest.raises(ValueError, lambda: matrix4x2 * matrix3x4)
 
-        matrix5 = Matrix(4, 2)
-        matrix5.data = [10] * 8
-        assert 5 * matrix4x2 == matrix5
-        assert matrix4x2 * 5 == matrix5
+        matrix10 = Matrix(4, 2)
+        matrix10.data = [10] * 8
+        assert 5 * matrix4x2 == matrix10
+        assert matrix4x2 * 5 == matrix10
 
         matrix54 = Matrix(4, 2)
         matrix54.data = [5.4] * 8
