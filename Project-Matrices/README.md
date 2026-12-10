@@ -39,4 +39,4 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 | Metoda / Funkcja | Opis | Przykład |
 | :--- | :--- | :--- |
 | **emptyMatrix** | Zwraca macierz $1 \times 1$ | $\text{emptyMatrix} = [0]$ |
-| **matrix3x3** | Zwraca macierz $3 \times 3$ | $\text{matrix3x3} = \begin{bmatrix} 2 & 3 & 4 \\ 5 & 6 & 7 \\ 8 & 9 & 1 \end{bmatrix}$ |
+| **matrix3x3** | Zwraca macierz $3 \times 3$ | $\text{matrix3x3} = $\begin{bmatrix} 2 & 3 & 4 \\\\ 5 & 6 & 7 \\\\ 8 & 9 & 1 \end{bmatrix}$ |
