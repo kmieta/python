@@ -3,7 +3,7 @@ Katalog Project-Matrices zawiera pliki implementujące klasę Matrix tworzącą 
 
 Katalog zawiera następujące programy:
 
-- **matrixdese.py**: Plik zawierający implementację klasy Matrix.
+- **matrixdense.py**: Plik zawierający implementację klasy Matrix.
 - **test_matrix.py**: Plik testujący wymienioną powyżej  implementację klasy.
 
 # class Matrix(object):
