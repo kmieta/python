@@ -60,8 +60,8 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
 
     - $\text{tr} (A^T) = \text{tr} (A)$
-    - $\text{tr} (rA) = r\text{tr} (A)$
-    - $\text{tr} (AB) = \text{tr} (BA)$
+    - $\text{tr} (r \cdot A) = r \cdot \text{tr} (A)$
+    - $\text{tr} (A \cdot B) = \text{tr} (B \cdot A)$
 
 - **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności wyznacznika macierzy:
 
