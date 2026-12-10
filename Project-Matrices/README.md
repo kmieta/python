@@ -30,5 +30,5 @@ Klasa Matrix implementuje macierze gęste.
 - **det**: Wyznacznik macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja podzielone są na trzy przypadki: 
     - **Macierz $1 \times 1$**: $det A = a_{00}$ 
     - **Macierz $2 \times 2$**: $det A = a_{00} \dot a_{11} - a_{10} \dot a_{01}$
-    - **Macierz stopnia $n > 2$** (z rozwinięcia Laplace'a):$$
-    $\sum_{j=0}^{n-1}\text{(-1)}^{i+j}a_{ij}M_{ij}$$$
+    - **Macierz stopnia $n > 2$** (z rozwinięcia Laplace'a):\\
+    $\sum_{j=0}^{n-1}\text{(-1)}^{i+j}a_{ij}M_{ij}$
