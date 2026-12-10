@@ -26,4 +26,4 @@ Klasa Matrix implementuje macierze gęste.
 - **\_\_rmul__**: Przypadek jeśli mnożenie macierzy przez skalar jest prawostronne - $Ac$.
 - **trans**: Transpozycja macierzy. Operacja $A^T = [a_{ji}]$ **dla wszystkich i,j**.
 - **reshape**: Zmiana wymiarów macierzy. Ilość elementów w zmienionej wymiarowo macierzy musi być zgodna z oryginalną. Metoda przyjmuje dodatnie rzędy/kolumny macierzy zależnie od zmienionych wymiarów. 
-- **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $tr(A) = \sum_{i=0}^{n}a_{ii} = a_{11} + a_{22} + ... + a_{nn}
+- **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $\text{tr}(A) = \sum_{i=0}^{n}a_{ii} = a_{11} + a_{22} + \dots + a_{nn}$.
