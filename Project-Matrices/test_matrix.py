@@ -75,11 +75,17 @@ class TestMatrix:
 
 
     def test_getitem_setitem(self, matrix2x3):
+        pytest.raises(IndexError, lambda: matrix2x3[0])
+        pytest.raises(IndexError, lambda: matrix2x3[0, 1, 1])
         pytest.raises(IndexError, lambda: matrix2x3[2, 3])
         pytest.raises(IndexError, lambda: matrix2x3[1, 4])
         pytest.raises(IndexError, lambda: matrix2x3[1, -5])
+        pytest.raises(TypeError, lambda: matrix2x3[0, 1.5])
         with pytest.raises(IndexError): matrix2x3[1, 4] = 14
         with pytest.raises(IndexError): matrix2x3[1, -5] = 14
+        with pytest.raises(IndexError): matrix2x3[0, 1, 1] = 14
+        with pytest.raises(IndexError): matrix2x3[0] = 14
+        with pytest.raises(TypeError): matrix2x3[0, 1.5] = 14
 
         assert matrix2x3[0, 0] == 1
         assert matrix2x3[1, 2] == 6

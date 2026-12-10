@@ -2,9 +2,9 @@ class Matrix(object):
 
     def __init__(self, rows=1, cols=1):
         if not isinstance(rows, int) or not isinstance(cols, int):
-            raise TypeError("Wymiary musza byc wartosciami calkowitymi")
+            raise TypeError("Wymiary musza byc liczbami calkowitymi")
         if rows <= 0 or cols <= 0:
-            raise ValueError("Wymiary muszą być dodatnie")
+            raise ValueError("Wymiary musza byc dodatnie")
         self.rows = rows
         self.cols = cols
         self.data = [0] * rows * cols
@@ -19,14 +19,22 @@ class Matrix(object):
 
     
     def __getitem__(self, pair):   # odczyt m[i, j]
+        if not isinstance(pair, tuple) or len(pair) != 2:
+            raise IndexError("Nieprawidlowa liczba indeksow")
         i, j = pair
+        if not isinstance(i, int) or not isinstance(j, int):
+            raise TypeError("Indeksy musza byc liczbami calkowitymi")
         if i < 0 or j < 0 or i >= self.rows or j >= self.cols:
             raise IndexError("Indeks poza zakresem")
         return self.data[i * self.cols + j]
 
     
     def __setitem__(self, pair, value):   # m[i, j] = value
+        if not isinstance(pair, tuple) or len(pair) != 2:
+            raise IndexError("Nieprawidlowa liczba indeksow")
         i, j = pair
+        if not isinstance(i, int) or not isinstance(j, int):
+            raise TypeError("Indeksy musza byc liczbami calkowitymi")
         if i < 0 or j < 0 or i >= self.rows or j >= self.cols:
             raise IndexError("Indeks poza zakresem")
         self.data[i * self.cols + j] = value
@@ -103,9 +111,9 @@ class Matrix(object):
 
     def reshape(self, rows, cols):
         if not isinstance(rows, int) or not isinstance(cols, int):
-            raise TypeError("Wymiary musza byc wartosciami calkowitymi")
+            raise TypeError("Wymiary musza byc liczbami calkowitymi")
         if rows <= 0 or cols <= 0 or self.cols * self.rows != rows * cols:
-            raise ValueError("Niewłasciwy wymiar macierzy")
+            raise ValueError("Niewlasciwy wymiar macierzy")
 
         reshapedMatrix = Matrix(rows, cols)
         reshapedMatrix.data = [self.data[i] for i in range(len(self.data))]
