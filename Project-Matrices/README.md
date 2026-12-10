@@ -32,3 +32,16 @@ Klasa Matrix implementuje macierze gęste.
     - **Macierz $2 \times 2$**: $\det(A) = a_{00} \dot a_{11} - a_{10} \dot a_{01}$
     - **Macierz stopnia $n > 2$** (z rozwinięcia Laplace'a): $\det(A) = \sum_{j=0}^{n-1}(-1)^{i+j}a_{ij}M_{ij}$ gdzie **$n = self.cols$**, $i = 0$.
 - **minor**: Metoda pomocnicza. Liczy minor z macierzy w **det**. Metoda za każdym razem skreśla pierwszy wiersz macierzy
+# class TestMatrix:
+## Opis klasy
+Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
+## Opis macierzy testowych
+- **emptyMatrix**: Zwraca macierz $1 \times 1$ [0]
+- **matrix3x3**: Zwraca macierz $3 \times 3 $
+$$
+matrix3x3 = \begin{bmatrix}
+2 & 3 & 4 \\
+5 & 6 & 7 \\
+8 & 9 & 1
+\end{bmatrix}
+$$
