@@ -66,5 +66,5 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności wyznacznika macierzy:
 
     - $\det(A^T) = \det(A)$
-    - $\det(k \cdot A) = k^n \cdot \det(A)$, gdzie $n = stopień macierzy$
+    - $\det(k \cdot A) = k^n \cdot \det(A)$, gdzie $n = stopień \enspace macierzy$
     - $\det(A \cdot B) = \det(A) \cdot \det(B)$
