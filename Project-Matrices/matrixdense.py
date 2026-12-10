@@ -125,7 +125,7 @@ class Matrix(object):
             raise ValueError("Macierz musi byc kwadratowa")
         
         trVal = 0
-        for i in range(self.cols):
+        for i in range(self.rows):
             trVal += self[i, i]
         return trVal
 
