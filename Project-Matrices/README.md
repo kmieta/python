@@ -22,11 +22,11 @@ Klasa Matrix implementuje macierze gęste.
 - **\_\_ne__**: Przeciwieństwo metody **\_\_eq__**, sprawdzanie nierówności macierzy. Ograniczenia te same co w **\_\_eq__**.
 - **\_\_add__**: Suma macierzy $A + B = [a_{ij} + b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. 
 - **\_\_sub__**: Różnica macierzy $A - B = [a_{ij} - b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. 
-- **\_\_mul__**: Mnożenie macierzy przez skalar będący liczbą oraz przez inny obiekt klasy Matrix. Dla mnożenia przez skalar zachodzi $c \cdot A = [c \cdot a_{ij}]$ **dla wszystkich elementów macierzy**. Dla mnożenia macierzy przez macierz zachodzi: $c_{ij} = a_{i0} \cdot b_{0j} + a_{i1} \cdot b_{1j} + \dots + a_{in-1} \cdot b_{n-1j}$ **dla dowolnych i, j**.
+- **\_\_mul__**: Mnożenie macierzy przez skalar będący liczbą oraz przez inny obiekt klasy Matrix. Dla mnożenia przez skalar zachodzi $c \cdot A = [c \cdot a_{ij}]$ **dla wszystkich elementów macierzy**. Dla mnożenia macierzy przez macierz zachodzi: $c_{ij} = a_{i0} \cdot b_{0j} + a_{i1} \cdot b_{1j} + \ldots + a_{i,n-1} \cdot b_{n-1,j}$ **dla dowolnych i, j**.
 - **\_\_rmul__**: Przypadek jeśli mnożenie macierzy przez skalar jest prawostronne: $A \cdot c$.
 - **trans**: Transpozycja macierzy. Operacja $A^T = [a_{ji}]$ **dla wszystkich i, j**.
 - **reshape**: Zmiana wymiarów macierzy. Ilość elementów w zmienionej wymiarowo macierzy musi być zgodna z oryginalną. Metoda przyjmuje dodatnie wiersze/kolumny macierzy zależnie od zmienionych wymiarów. 
-- **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $\text{tr}\thinspace(A) = \sum_{i=0}^{n-1}a_{ii} = a_{00} + a_{11} + \dots + a_{n-1n-1}$ (gdzie **$n = self.rows$**).
+- **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $\text{tr}\thinspace(A) = \sum_{i=0}^{n-1}a_{ii} = a_{00} + a_{11} + \ldots + a_{n-1n-1}$ (gdzie **$n = self.rows$**).
 - **det**: Wyznacznik macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja podzielona jest na trzy przypadki: 
     - **Macierz $1 \times 1$**: $\det(A) = a_{00}$ 
     - **Macierz $2 \times 2$**: $\det(A) = a_{00} \cdot a_{11} - a_{10} \cdot a_{01}$
