@@ -36,7 +36,8 @@ Klasa Matrix implementuje macierze gęste.
 ## Opis klasy
 Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 ## Opis macierzy testowych
-| Metoda / Funkcja | Opis | Przykład |
+| Metoda | Opis | Przykład |
 | :--- | :--- | :--- |
 | **emptyMatrix** | Zwraca macierz $1 \times 1$ | $\text{emptyMatrix} = [0]$ |
 | **matrix3x3** | Zwraca macierz $3 \times 3$ | $``\text{matrix3x3} = \begin{bmatrix} 2 & 3 & 4 \\ 5 & 6 & 7 \\ 8 & 9 & 1 \end{bmatrix}``$ |
+| **matrix4x4** | Zwraca macierz $4 \times 4$ | $``\text{matrix4x4} = \begin{bmatrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 $ 12 \\ 13 & 14 & 15 & 16 \end{bmatrix}``$ |
