@@ -22,14 +22,14 @@ Klasa Matrix implementuje macierze gęste.
 - **\_\_ne__**: Przeciwieństwo metody **\_\_eq__**, sprawdzanie nierówności macierzy. Ograniczenia te same co w **\_\_eq__**.
 - **\_\_add__**: Suma macierzy $A + B = [a_{ij} + b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. 
 - **\_\_sub__**: Różnica macierzy $A - B = [a_{ij} - b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. 
-- **\_\_mul__**: Mnożenie macierzy przez skalar będący liczbą oraz przez inny obiekt klasy Matrix. Dla mnożenia przez skalar zachodzi $cA = [ca_{ij}]$ **dla wszystkich elementów macierzy**. Dla mnożenia macierzy przez macierz zachodzi: $c_{ij} = a_{i0}b_{0j} +a_{i1}b_{1j} + \dots + a_{in-1}b_{n-1j}$ **dla dowolnych i,j**.
+- **\_\_mul__**: Mnożenie macierzy przez skalar będący liczbą oraz przez inny obiekt klasy Matrix. Dla mnożenia przez skalar zachodzi $cA = [ca_{ij}]$ **dla wszystkich elementów macierzy**. Dla mnożenia macierzy przez macierz zachodzi: $c_{ij} = a_{i0}b_{0j} +a_{i1}b_{1j} + \cdots + a_{in-1}b_{n-1j}$ **dla dowolnych i,j**.
 - **\_\_rmul__**: Przypadek jeśli mnożenie macierzy przez skalar jest prawostronne - $Ac$.
 - **trans**: Transpozycja macierzy. Operacja $A^T = [a_{ji}]$ **dla wszystkich i,j**.
 - **reshape**: Zmiana wymiarów macierzy. Ilość elementów w zmienionej wymiarowo macierzy musi być zgodna z oryginalną. Metoda przyjmuje dodatnie wiersze/kolumny macierzy zależnie od zmienionych wymiarów. 
-- **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $\text{tr}(A) = \sum_{i=0}^{n-1}a_{ii} = a_{00} + a_{11} + \dots + a_{n-1n-1}$ gdzie **$n = self.rows$**.
+- **tr**: Ślad macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja $\text{tr}(A) = \sum_{i=0}^{n-1}a_{ii} = a_{00} + a_{11} + \cdots + a_{n-1n-1}$ gdzie **$n = self.rows$**.
 - **det**: Wyznacznik macierzy. Operacja możliwa tylko dla macierzy kwadratowych. Operacja podzielona jest na trzy przypadki: 
     - **Macierz $1 \times 1$**: $\det(A) = a_{00}$ 
-    - **Macierz $2 \times 2$**: $\det(A) = a_{00} \dot a_{11} - a_{10} \dot a_{01}$
+    - **Macierz $2 \times 2$**: $\det(A) = a_{00} \cdot a_{11} - a_{10} \cdot a_{01}$
     - **Macierz stopnia $n > 2$** (z rozwinięcia Laplace'a): $\det(A) = \sum_{j=0}^{n-1}(-1)^{i+j}a_{ij}M_{ij}$ gdzie **$n = self.cols$**, $i = 0$.
 - **minor**: Metoda pomocnicza. Liczy minor z macierzy w **det**. Metoda za każdym razem skreśla pierwszy wiersz macierzy
 # class TestMatrix:
@@ -52,18 +52,19 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_getitem_setitem**: Testuje poprawność ograniczeń związanych z liczbą oraz typem indeksów/przypisywanej wartości. Testuje poprawne przypisywanie wartości do indeksu oraz zwracanie poprawnej wartości dla danego indeksu.
 - **test_eq**: Testuje poprawność obiektu ze względu na typ. Testuje równoważność macierzy ze względu na liczbę wierszów/kolumn oraz ze względu na elementy znajdujące się w macierzy.
 - **test_ne**: Testy odwrotne do **test_eq**.
-- **test_add**: Testuje poprawność ograniczeń związanych z sumowaniem macierzy. Testuje poprawność operacji sumy przy spełnionych warunkach.
-- **test_sub**: Testuje poprawność ograniczeń związanych z odejmowaniem macierzy. Testuje poprawność operacji różnicy przy spełnionych warunkach.
+- **test_add**: Testuje poprawność ograniczeń związanych z sumowaniem macierzy (równość wierszy/kolumn dodawanych macierzy) jak i poprawność operacji sumy przy spełnionych warunkach.
+- **test_sub**: Testuje poprawność ograniczeń związanych z odejmowaniem macierzy (równość wierszy/kolumn odejmowanych macierzy) jak i poprawność operacji różnicy przy spełnionych warunkach.
+- **test_mul**: Testuje poprawność ograniczeń związanych z mnożeniem macierzy przez skalar i inną macierz (skalar jest liczbą, macierz jest klasy Matrix oraz ma tą samą ilość rzędów co macierz mnożąca kolumn) jak i poprawność operacji mnożenia przy spełnionych warunkach.
 - **test_trans**: Testuje poprawnośc operacji transpozycji.
-- **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy jak i poprawność operacji przy spełnionych warunkach.
-- **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
+- **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy uje poprawność ograniczeń związanych z sumowaniem macierzy (wymiary zachowujące ilość elementów w macierzy będące dodatnimi liczbami całkowitymi) jak i poprawność operacji przy spełnionych warunkach.
+- **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
 
     - $\text{tr} (A^T) = \text{tr} (A)$
     - $\text{tr} (rA) = r\text{tr} (A)$
     - $\text{tr} (AB) = \text{tr} (BA)$
 
-- **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności wyznacznika macierzy:
+- **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności wyznacznika macierzy:
 
     - $\det(A^T) = \det(A)$
-    - $\det(k \dot A) = k^n \dot \det(A)$
-    - $\det(A \dot B) = \det(A) \dot \det(B)$
+    - $\det(k \cdot A) = k^n \cdot \det(A)$
+    - $\det(A \cdot B) = \det(A) \cdot \det(B)$
