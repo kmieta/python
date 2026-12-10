@@ -1,5 +1,5 @@
 import pytest
-from matrix import Matrix
+from matrixdense import Matrix
 
 class TestMatrix: 
 
