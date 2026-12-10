@@ -56,7 +56,7 @@ class Matrix(object):
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
         if self.cols != other.cols or self.rows != other.rows:
-            raise ValueError("Macierze musza miec ta sama liczbe kolumn i rzedow")
+            raise ValueError("Macierze musza miec ta sama liczbe kolumn i wierszy")
         
         addMatrix = Matrix(self.rows, self.cols)
         addMatrix.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
@@ -67,7 +67,7 @@ class Matrix(object):
         if not isinstance(other, Matrix):
             raise TypeError("Obiekt musi byc macierza")
         if self.cols != other.cols or self.rows != other.rows:
-            raise ValueError("Macierze musza miec ta sama liczbe kolumn i rzedow")
+            raise ValueError("Macierze musza miec ta sama liczbe kolumn i wierszy")
         
         subMatrix = Matrix(self.rows, self.cols)
         subMatrix.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
@@ -82,7 +82,7 @@ class Matrix(object):
 
         if isinstance(other, Matrix):
             if self.cols != other.rows:
-                raise ValueError("Niewlasciwa ilosc kolumn i rzedow macierzy")
+                raise ValueError("Niewlasciwa ilosc kolumn i wierszy macierzy")
             mulMatrix = Matrix(self.rows, other.cols)  
             for i in range(self.rows):
                 for j in range(other.cols):
