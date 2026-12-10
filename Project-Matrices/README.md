@@ -54,7 +54,7 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_ne**: Testy odwrotne do **test_eq**.
 - **test_add**: Testuje poprawność ograniczeń związanych z sumowaniem macierzy (równość wierszy/kolumn dodawanych macierzy) jak i poprawność operacji sumy przy spełnionych warunkach.
 - **test_sub**: Testuje poprawność ograniczeń związanych z odejmowaniem macierzy (równość wierszy/kolumn odejmowanych macierzy) jak i poprawność operacji różnicy przy spełnionych warunkach.
-- **test_mul**: Testuje poprawność ograniczeń związanych z mnożeniem macierzy przez skalar i inną macierz (skalar jest liczbą, macierz jest klasy Matrix oraz ma tą samą ilość rzędów co macierz mnożąca kolumn) jak i poprawność operacji mnożenia przy spełnionych warunkach.
+- **test_mul**: Testuje poprawność ograniczeń związanych z mnożeniem macierzy przez skalar i inną macierz (skalar jest liczbą, macierz jest klasy Matrix oraz ma tą samą liczbę rzędów co macierz mnożąca kolumn) jak i poprawność operacji mnożenia przy spełnionych warunkach.
 - **test_trans**: Testuje poprawnośc operacji transpozycji.
 - **test_reshape**: Testuje poprawność ograniczeń związanych z operacją zmiany wymiarów macierzy (wymiary zachowujące ilość elementów w macierzy będące dodatnimi liczbami całkowitymi) jak i poprawność operacji przy spełnionych warunkach.
 - **test_tr**: Testuje poprawność ograniczeń związanych z operacją obliczania śladu macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności śladu macierzy: 
@@ -66,5 +66,5 @@ Klasa TestMatrix testuje zaimplementowaną klasę wraz z jej metodami.
 - **test_det**: Testuje poprawność ograniczeń związanych z operacją obliczania wyznacznika macierzy (macierz jest kwadratowa) jak i poprawność operacji przy spełnionych warunkach. Sprawdza własności wyznacznika macierzy:
 
     - $\det(A^T) = \det(A)$
-    - $\det(k \cdot A) = k^n \cdot \det(A)$
+    - $\det(k \cdot A) = k^n \cdot \det(A)$ (gdzie n = stopień macierzy)
     - $\det(A \cdot B) = \det(A) \cdot \det(B)$
