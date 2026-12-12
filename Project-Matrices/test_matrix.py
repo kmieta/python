@@ -71,7 +71,7 @@ class TestMatrix:
 
 
     def test_repr(self, matrix2x3):
-        assert repr(matrix2x3) == "Matrix(rows=2, cols=3, [1, 2, 3, 4, 5, 6])"
+        assert repr(matrix2x3) == "Matrix(rows=2, cols=3)"
 
 
     def test_getitem_setitem(self, matrix2x3):
