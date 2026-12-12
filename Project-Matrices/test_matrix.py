@@ -192,7 +192,7 @@ class TestMatrix:
         assert matrix3x4.rows == 3 and matrix3x4.cols == 4
         matrix3x4.reshape(2,6)
         assert matrix3x4.rows == 2 and matrix3x4.cols == 6
-     #   assert matrix2x6.data == matrix3x4.data
+        assert matrix2x6.data == matrix3x4.data
 
 
     def test_tr(self, matrix3x4, matrix3x3, matrix4x4): 
