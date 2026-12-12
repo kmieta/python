@@ -115,9 +115,9 @@ class Matrix(object):
         if rows <= 0 or cols <= 0 or self.cols * self.rows != rows * cols:
             raise ValueError("Niewlasciwy wymiar macierzy")
 
-        reshapedMatrix = Matrix(rows, cols)
-        reshapedMatrix.data = [self.data[i] for i in range(len(self.data))]
-        return reshapedMatrix
+        self.rows = rows
+        self.cols = cols
+        return self
 
 
     def tr(self): 
