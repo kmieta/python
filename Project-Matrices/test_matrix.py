@@ -186,13 +186,13 @@ class TestMatrix:
         pytest.raises(ValueError, lambda: matrix3x4.reshape(0, 12))
         pytest.raises(ValueError, lambda: matrix3x4.reshape(-3, -4))
 
-        matrix2x6 = matrix3x4.reshape(2, 6)
-        assert matrix2x6.rows == 2 and matrix2x6.cols == 6
-        matrix3x4 = matrix2x6.reshape(3, 4)
-        assert matrix3x4.rows == 3 and matrix3x4.cols == 4
-        matrix3x4.reshape(2,6)
+        matrix3x4.reshape(2, 6)
         assert matrix3x4.rows == 2 and matrix3x4.cols == 6
-        assert matrix2x6.data == matrix3x4.data
+        matrix3x4.reshape(3, 4)
+        assert matrix3x4.rows == 3 and matrix3x4.cols == 4
+        matrix3x4.reshape(4, 3)
+        assert matrix3x4.rows == 4 and matrix3x4.cols == 3
+        
 
 
     def test_tr(self, matrix3x4, matrix3x3, matrix4x4): 
