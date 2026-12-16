@@ -13,8 +13,6 @@ class Matrix(object):
     def __str__(self):
         return str(self.data)
 
-
-
     
     def __getitem__(self, pair):   # odczyt m[i, j]
         if not isinstance(pair, tuple) or len(pair) != 2:
