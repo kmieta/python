@@ -20,9 +20,9 @@ Klasa Matrix implementuje macierze gęste.
 - **\_\_eq__**: Porównanie macierzy z inną macierzą. Obiekt porównywany musi być klasy Matrix. Sprawdzana jest równość ilości wierszy i kolumn obu macierzy jak i ich zawartość.
 - **\_\_ne__**: Przeciwieństwo metody **\_\_eq__**, sprawdzanie nierówności macierzy. Ograniczenia te same co w **\_\_eq__**.
 - **\_\_add__**: Suma macierzy $A + B = [a_{ij} + b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. 
-- **\_\_iadd__**: Operacja przypisania z dodawaniem $A += B = [a_{ij} + b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. Metoda dodaje wartości macierzy B do macierzy A.
+- **\_\_iadd__**: Operator przypisania z dodawaniem A += B = $[a_{ij} + b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. Metoda dodaje wartości macierzy B do macierzy A.
 - **\_\_sub__**: Różnica macierzy $A - B = [a_{ij} - b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. 
-- **\_\_isub__**: Operacja przypisania z odejmowaniem $A -= B = [a_{ij} - b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. Metoda odejmuje wartości macierzy B od macierzy A.
+- **\_\_isub__**: Operator przypisania z odejmowaniem A -= B = $[a_{ij} - b_{ij}]$ **dla wszystkich elementów macierzy**. Obie macierze są klasy Matrix oraz muszą mieć tą samą liczbę kolumn i wierszy. Metoda odejmuje wartości macierzy B od macierzy A.
 - **\_\_mul__**: Mnożenie macierzy przez skalar będący liczbą oraz przez inny obiekt klasy Matrix. Dla mnożenia przez skalar zachodzi $c \cdot A = [c \cdot a_{ij}]$ **dla wszystkich elementów macierzy**. Dla mnożenia macierzy przez macierz zachodzi: $c_{ij} = a_{i0} \cdot b_{0j} + a_{i1} \cdot b_{1j} + \ldots + a_{i,n-1} \cdot b_{n-1,j}$ **dla dowolnych i, j**.
 - **\_\_rmul__**: Przypadek jeśli mnożenie macierzy przez skalar jest prawostronne: $A \cdot c$.
 - **trans**: Transpozycja macierzy. Operacja $A^T = [a_{ji}]$ **dla wszystkich i, j**.
