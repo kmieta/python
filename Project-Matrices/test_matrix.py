@@ -70,10 +70,6 @@ class TestMatrix:
         assert str(matrix2x3) == "[1, 2, 3, 4, 5, 6]"
 
 
-    def test_repr(self, matrix2x3):
-        assert repr(matrix2x3) == "Matrix(rows=2, cols=3)"
-
-
     def test_getitem_setitem(self, matrix2x3):
         pytest.raises(IndexError, lambda: matrix2x3[0])
         pytest.raises(IndexError, lambda: matrix2x3[0, 1, 1])
@@ -225,3 +221,27 @@ class TestMatrix:
         assert (2 * matrix3x3).det() == (2 ** 3) * matrix3x3.det()
         assert (matrix3x3 * matrix3x3).det() == matrix3x3.det() ** 2
 
+
+    def test_iadd(self, matrix4x2, matrix3x3): 
+        with pytest.raises(TypeError): matrix3x3 += 3
+        with pytest.raises(ValueError): matrix4x2 += matrix3x3
+
+        addMatrix = Matrix(4, 2)
+        addMatrix.data = [4] * 8
+        matrix4x2 += matrix4x2
+        assert matrix4x2 == addMatrix
+
+        add3x3 = Matrix(3, 3)
+        add3x3.data = list(range(4, 20, 2)) + [2]
+        matrix3x3 += matrix3x3
+        assert matrix3x3 == add3x3
+
+
+    def test_isub(self, matrix4x2, matrix3x3): 
+        with pytest.raises(TypeError): matrix3x3 -= 3
+        with pytest.raises(ValueError): matrix4x2 -= matrix3x3
+
+        matrix4x2 -= matrix4x2
+        assert matrix4x2 == Matrix(4, 2)
+        matrix3x3 -= matrix3x3
+        assert matrix3x3 == Matrix(3, 3)

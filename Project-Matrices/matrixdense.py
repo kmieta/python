@@ -14,8 +14,6 @@ class Matrix(object):
         return str(self.data)
 
 
-    def __repr__(self):
-        return f"Matrix(rows={self.rows}, cols={self.cols})"
 
     
     def __getitem__(self, pair):   # odczyt m[i, j]
@@ -62,6 +60,16 @@ class Matrix(object):
         addMatrix.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
         return addMatrix
 
+
+    def __iadd__(self, other):
+        if not isinstance(other, Matrix):
+            raise TypeError("Obiekt musi byc macierza")
+        if self.cols != other.cols or self.rows != other.rows:
+            raise ValueError("Macierze musza miec ta sama liczbe kolumn i wierszy")
+         
+        self.data = [self.data[i] + other.data[i] for i in range(len(self.data))]
+        return self
+
         
     def __sub__(self, other): 
         if not isinstance(other, Matrix):
@@ -72,6 +80,16 @@ class Matrix(object):
         subMatrix = Matrix(self.rows, self.cols)
         subMatrix.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
         return subMatrix
+
+
+    def __isub__(self, other):
+        if not isinstance(other, Matrix):
+            raise TypeError("Obiekt musi byc macierza")
+        if self.cols != other.cols or self.rows != other.rows:
+            raise ValueError("Macierze musza miec ta sama liczbe kolumn i wierszy")
+        
+        self.data = [self.data[i] - other.data[i] for i in range(len(self.data))]
+        return self
 
         
     def __mul__(self, other): 
